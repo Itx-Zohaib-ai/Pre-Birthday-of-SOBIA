@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Month, Sobia 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Dancing+Script:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8637a;
+    --blush: #f7b8c4;
+    --cream: #fff8f0;
+    --gold: #d4a056;
+    --deep: #2a0a12;
+    --petal: #fce4ec;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── Starfield ── */
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+    opacity: 0;
+  }
+  @keyframes twinkle {
+    0%   { opacity: 0; transform: scale(0.6); }
+    100% { opacity: var(--op); transform: scale(1); }
+  }
+
+  /* ── Petals ── */
+  .petal-wrap {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .petal {
+    position: absolute;
+    top: -40px;
+    font-size: var(--fs);
+    animation: fall var(--fd) linear infinite;
+    opacity: 0.75;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.8; }
+    50%  { transform: translateY(50vh) rotate(180deg) translateX(var(--sw)); }
+    100% { transform: translateY(110vh) rotate(360deg) translateX(0); opacity: 0; }
+  }
+
+  /* ── Main layout ── */
+  .wrapper {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px 80px;
+  }
+
+  /* ── Top ribbon ── */
+  .ribbon {
+    width: 100%;
+    text-align: center;
+    padding: 18px 0 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border-bottom: 1px solid rgba(212,160,86,0.25);
+    animation: fadeDown 1s ease both;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    margin-top: 60px;
+    text-align: center;
+    animation: fadeUp 1.2s ease both 0.3s;
+  }
+  .hero .from {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--blush);
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(52px, 10vw, 110px);
+    line-height: 1;
+    color: var(--cream);
+  }
+  .hero h1 span.name {
+    display: block;
+    font-style: italic;
+    color: var(--rose);
+    text-shadow: 0 0 60px rgba(232,99,122,0.4);
+  }
+  .hero .subtitle {
+    margin-top: 20px;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(22px, 4vw, 38px);
+    color: var(--gold);
+  }
+
+  /* ── Divider ── */
+  .divider {
+    margin: 40px 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    animation: fadeUp 1s ease both 0.6s;
+  }
+  .divider-line {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .divider-line.right {
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .divider-icon { font-size: 20px; }
+
+  /* ── Date card ── */
+  .date-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,160,86,0.3);
+    border-radius: 24px;
+    padding: 36px 60px;
+    backdrop-filter: blur(8px);
+    animation: fadeUp 1s ease both 0.8s;
+    position: relative;
+  }
+  .date-card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 24px;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--gold), transparent, var(--rose));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .date-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .date-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--cream);
+  }
+  .date-month {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--blush);
+    margin-top: 4px;
+  }
+  .date-note {
+    margin-top: 14px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 18px;
+    color: var(--rose);
+  }
+
+  /* ── Countdown ── */
+  .countdown-section {
+    margin-top: 60px;
+    text-align: center;
+    animation: fadeUp 1s ease both 1s;
+    width: 100%;
+    max-width: 640px;
+  }
+  .countdown-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--blush);
+    margin-bottom: 24px;
+  }
+  .countdown-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .countdown-box {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(232,99,122,0.3);
+    border-radius: 16px;
+    padding: 20px 24px 16px;
+    min-width: 90px;
+    transition: transform 0.3s;
+  }
+  .countdown-box:hover { transform: translateY(-4px); }
+  .countdown-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    font-weight: 700;
+    color: var(--rose);
+    line-height: 1;
+    display: block;
+  }
+  .countdown-unit {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 6px;
+  }
+
+  /* ── Love message ── */
+  .message {
+    margin-top: 70px;
+    max-width: 580px;
+    text-align: center;
+    animation: fadeUp 1s ease both 1.2s;
+  }
+  .message blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(20px, 3vw, 28px);
+    line-height: 1.75;
+    color: var(--cream);
+    opacity: 0.9;
+  }
+  .message .sig {
+    margin-top: 28px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 26px;
+    color: var(--gold);
+  }
+  .message .sig span {
+    color: var(--rose);
+  }
+
+  /* ── Floating hearts ── */
+  .hearts-wrap {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .fheart {
+    position: absolute;
+    font-size: var(--hs);
+    animation: floatHeart var(--hd) ease-in infinite;
+    bottom: -50px;
+    opacity: 0;
+  }
+  @keyframes floatHeart {
+    0%   { transform: translateY(0) scale(1) rotate(-10deg); opacity: 0.7; }
+    80%  { opacity: 0.4; }
+    100% { transform: translateY(-110vh) scale(0.4) rotate(20deg); opacity: 0; }
+  }
+
+  /* ── Birthday month badge ── */
+  .badge {
+    margin-top: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, rgba(232,99,122,0.2), rgba(212,160,86,0.15));
+    border: 1px solid rgba(232,99,122,0.5);
+    border-radius: 100px;
+    padding: 12px 28px;
+    animation: fadeUp 1s ease both 1.4s;
+  }
+  .badge-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blush);
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Bottom glow ── */
+  .glow-bottom {
+    position: fixed;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse at bottom, rgba(232,99,122,0.18) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .glow-top {
+    position: fixed;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 800px; height: 400px;
+    background: radial-gradient(ellipse at top, rgba(212,160,86,0.1) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- Atmosphere -->
+<div class="glow-top"></div>
+<div class="glow-bottom"></div>
+<div class="stars" id="stars"></div>
+<div class="petal-wrap" id="petals"></div>
+<div class="hearts-wrap" id="hearts"></div>
+
+<div class="wrapper">
+
+  <!-- Ribbon -->
+  <div class="ribbon">✦ Birthday Month Celebration ✦ April 2025 ✦</div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <p class="from">A little early wish from Zohaibb 💌</p>
+    <h1>
+      Happy<br>
+      <span class="name">Birthday Month</span>
+    </h1>
+    <p class="subtitle">It's your season, Sobia 🌸</p>
+  </div>
+
+  <!-- Divider -->
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-icon">🌹</span>
+    <div class="divider-line right"></div>
+  </div>
+
+  <!-- Date card -->
+  <div class="date-card">
+    <p class="date-label">Your Special Day</p>
+    <span class="date-number">6</span>
+    <span class="date-month">April</span>
+    <p class="date-note">But your month starts today 🎀</p>
+  </div>
+
+  <!-- Birthday month badge -->
+  <div class="badge">
+    <span>🎂</span>
+    <span class="badge-text">Birthday Month Officially Begins</span>
+    <span>🎂</span>
+  </div>
+
+  <!-- Countdown -->
+  <div class="countdown-section">
+    <p class="countdown-label">Counting down to your big day...</p>
+    <div class="countdown-boxes">
+      <div class="countdown-box">
+        <span class="countdown-num" id="cd-days">—</span>
+        <div class="countdown-unit">Days</div>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-num" id="cd-hours">—</span>
+        <div class="countdown-unit">Hours</div>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-num" id="cd-mins">—</span>
+        <div class="countdown-unit">Minutes</div>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-num" id="cd-secs">—</span>
+        <div class="countdown-unit">Seconds</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message -->
+  <div class="message">
+    <blockquote>
+      "You deserve a whole month of roses, laughter, and warmth — because one day is never enough for someone as wonderful as you."
+    </blockquote>
+    <p class="sig">With all my love, <span>Zohaibb 💕</span></p>
+  </div>
+
+</div>
+
+<script>
+  /* ── Stars ── */
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 140; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      width:${size}px;
+      height:${size}px;
+      --d:${(Math.random()*3+1.5).toFixed(1)}s;
+      --op:${(Math.random()*0.7+0.2).toFixed(2)};
+      animation-delay:${(Math.random()*4).toFixed(1)}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  /* ── Petals ── */
+  const petalsEl = document.getElementById('petals');
+  const petalEmojis = ['🌸','🌺','🌷','🌹','✿','❀'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const sw = (Math.random() > 0.5 ? 1 : -1) * Math.floor(Math.random()*60+20);
+    p.style.cssText = `
+      left:${Math.random()*105}%;
+      --fs:${(Math.random()*14+10).toFixed(0)}px;
+      --fd:${(Math.random()*6+7).toFixed(1)}s;
+      --sw:${sw}px;
+      animation-delay:${(Math.random()*8).toFixed(1)}s;
+    `;
+    p.textContent = petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+    petalsEl.appendChild(p);
+  }
+
+  /* ── Floating hearts ── */
+  const heartsEl = document.getElementById('hearts');
+  const heartEmojis = ['💕','💖','💗','💝','🩷'];
+  function spawnHeart() {
+    const h = document.createElement('div');
+    h.className = 'fheart';
+    h.style.cssText = `
+      left:${Math.random()*100}%;
+      --hs:${(Math.random()*16+10).toFixed(0)}px;
+      --hd:${(Math.random()*5+6).toFixed(1)}s;
+      animation-delay:0s;
+    `;
+    h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+    heartsEl.appendChild(h);
+    setTimeout(() => h.remove(), 12000);
+  }
+  setInterval(spawnHeart, 900);
+  for (let i = 0; i < 5; i++) setTimeout(spawnHeart, i * 400);
+
+  /* ── Countdown ── */
+  function updateCountdown() {
+    const now  = new Date();
+    const target = new Date(now.getFullYear(), 3, 6); // April 6
+    if (now > target) target.setFullYear(target.getFullYear() + 1);
+    const diff = target - now;
+    const days  = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins  = Math.floor((diff % 3600000) / 60000);
+    const secs  = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent  = String(days).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent  = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent  = String(secs).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
